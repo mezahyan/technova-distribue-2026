@@ -1,0 +1,134 @@
+/* ============================================================
+   TechNova - Feuille de style principale
+   Partie 2 - CSS
+
+   Une partie du code de base (variables, réinitialisation) est
+   fournie. Complétez chaque section selon les numéros de question
+   de l'énoncé. Vous pouvez ajouter d'autres classes/règles au besoin.
+   ============================================================ */
+
+:root {
+  --couleur-primaire: #1d4ed8;
+  --couleur-primaire-fonce: #1e3a8a;
+  --couleur-accent: #f97316;
+  --couleur-fond: #f8fafc;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #1e293b;
+  --couleur-texte-clair: #64748b;
+  --couleur-bordure: #e2e8f0;
+  --couleur-succes: #16a34a;
+  --couleur-erreur: #dc2626;
+  --rayon: 10px;
+  --ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --transition-rapide: all 0.2s ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------
+   Question 2.2 - Mise en page de l'en-tête (header.entete)
+   - Affichage flex, logo à gauche, navigation au centre/droite
+   - position: sticky pour garder l'en-tête visible au défilement
+   - Style du menu de navigation (nav.navigation) et effet au survol
+   - Style du bouton panier (.bouton-panier) et du compteur (#compteur-panier)
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.9 - Sections générales, titres, pied de page
+   - Style de <main>, largeur maximale centrée
+   - Style de la section d'accroche (.section-hero)
+   - Style des titres <h2>
+   - Style du footer.pied-de-page
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.3 - Statistiques (#statistiques)
+   - Affichage des cartes de statistiques en ligne (flex ou grid)
+   - Style de chaque carte (.carte-statistique)
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.3 - Barre de recherche (.barre-recherche)
+   - Alignement du champ texte et des menus déroulants
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.3 et 2.4 - Catalogue de produits (#liste-produits)
+   - #liste-produits : mise en page en grille responsive
+     (🔍 non vu dans les modules - recherche requise, voir énoncé 2.3)
+   - .carte-produit : apparence de carte (fond, ombre, coins arrondis)
+   - .carte-produit:hover : effet de transition (question 2.4)
+   - .badge-stock et .badge-stock.rupture : pastille de disponibilité
+   - .bouton-ajouter et .bouton-ajouter:disabled
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.5 - Tableau du panier (table.tableau-panier)
+   - Bordures, alternance de couleur, style de l'en-tête
+   - .controle-quantite (boutons + / -)
+   - .bouton-supprimer
+   - .total-panier et #vider-panier
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.6 - Formulaires (form.formulaire)
+   - Style des champs input/select/textarea et de leur label
+   - État focus
+   - .champ-invalide (bordure rouge visible en cas d'erreur - question 3.5)
+   - Style du bouton de soumission
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.7 - Messages de confirmation/erreur (.message)
+   - .message-succes / .message-erreur
+   - Une animation CSS déclenchée à l'apparition du message
+     (🔍 non vu dans les modules - recherche requise, voir énoncé 2.7)
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 1.6 - Coordonnées (page contact) (.liste-coordonnees)
+   ------------------------------------------------------------ */
+
+
+
+/* ------------------------------------------------------------
+   Question 2.8 - Design réactif
+   - Au moins 2 @media queries (ex: max-width: 768px et 480px)
+   - Adapter l'en-tête, la grille de produits et le tableau du panier
+   ------------------------------------------------------------ */
