@@ -1,33 +1,69 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechNova - Contact</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script type="module" src="js/main.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js" ></script>
 </head>
 <body>
 
-  <!--
-    Partie 1 - HTML - Page contact (contact.html)
+  <header class="entete">
+    <div class="logo-boutique">
+      <img src="images/logo.png" alt="Logo TechNova" width="40" height="40">
+      <span>TechNova</span>
+    </div>
+    <nav class="navigation">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="panier.html">Panier</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="panier.html" class="bouton-panier">Panier <span id="compteur-panier">0</span></a>
+  </header>
 
-    Reproduisez le même header.entete et le même footer.pied-de-page
-    que sur les autres pages (question 1.2 et 1.8).
+  <main>
+    <section class="coordonnees">
+      <h1>Nos coordonnées</h1>
+      <ul>
+        <li><strong>Adresse :</strong> 123 rue des Gadgets, Ottawa, ON</li>
+        <li><strong>Téléphone :</strong> 613-555-1234</li>
+        <li><strong>Courriel :</strong> info@technova.example</li>
+        <li><strong>Heures d'ouverture :</strong> Lundi au vendredi, 9h à 17h</li>
+      </ul>
+    </section>
 
-    Question 1.6 - Coordonnées :
-      - une liste (ul.liste-coordonnees) présentant : adresse, téléphone,
-        courriel et heures d'ouverture (contenu au choix de l'équipe)
+    <section class="formulaire-contact">
+      <h2>Nous écrire</h2>
+      <form id="form-contact">
+        <label for="nom-contact">Nom</label>
+        <input type="text" id="nom-contact" name="nom" required>
 
-    Question 1.6 - Formulaire de contact (form#form-contact) avec :
-      - nom       -> input id="nom-contact"      (required)
-      - courriel  -> input id="courriel-contact" (type="email", required)
-      - sujet     -> select id="sujet-contact" (au moins 3 options)
-      - message   -> textarea id="message-contact" (required)
-      - bouton de type submit
-      - une section id="confirmation-contact" (vide, pour les messages JS)
-      N'oubliez pas les <label for="..."> associés à chaque champ (question 1.9).
-  -->
+        <label for="courriel-contact">Courriel</label>
+        <input type="email" id="courriel-contact" name="courriel" required>
+
+        <label for="sujet-contact">Sujet</label>
+        <select id="sujet-contact" name="sujet">
+          <option value="question-generale">Question générale</option>
+          <option value="suivi-commande">Suivi de commande</option>
+          <option value="plainte">Plainte</option>
+          <option value="autre">Autre</option>
+        </select>
+
+        <label for="message-contact">Message</label>
+        <textarea id="message-contact" name="message" required></textarea>
+
+        <button type="submit">Envoyer</button>
+      </form>
+      <div id="confirmation-contact"></div>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <p>&copy; 2026 TechNova. Projet réalisé dans le cadre du cours Web client - Évaluation sommative 3.</p>
+  </footer>
 
 </body>
 </html>

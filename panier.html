@@ -1,37 +1,75 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechNova - Mon panier</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script type="module" src="js/main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova - Panier</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js" ></script>
 </head>
 <body>
 
-  <!--
-    Partie 1 - HTML - Page panier (panier.html)
+  <header class="entete">
+    <div class="logo-boutique">
+      <img src="images/logo.png" alt="Logo TechNova" width="40" height="40">
+      <span>TechNova</span>
+    </div>
+    <nav class="navigation">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="panier.html">Panier</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="panier.html" class="bouton-panier">Panier <span id="compteur-panier">0</span></a>
+  </header>
 
-    Reproduisez le même header.entete et le même footer.pied-de-page
-    que sur index.html (question 1.2 et 1.8).
+  <main>
+    <section class="panier">
+      <h1>Mon panier</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Prix unitaire</th>
+            <th>Quantité</th>
+            <th>Sous-total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="corps-panier">
+        </tbody>
+      </table>
 
-    Question 1.4 - Tableau du panier :
-      - un tableau <table class="tableau-panier"> avec un <thead> présentant
-        les colonnes : Produit, Prix unitaire, Quantité, Sous-total, Actions
-      - un <tbody id="corps-panier"> vide (rempli dynamiquement par le JS)
-      - une zone affichant le total, contenant <span id="total-panier">
-      - un bouton id="vider-panier"
-      - une section id="message-panier" (vide, pour les messages JS)
+      <p>Total : <span id="total-panier">0.00 $</span></p>
+      <button id="vider-panier">Vider le panier</button>
+      <section id="message-panier"></section>
+    </section>
 
-    Question 1.5 - Formulaire de commande (form#form-commande) avec :
-      - nom complet     -> input id="nom-client"      (required)
-      - courriel        -> input id="courriel-client" (type="email", required)
-      - téléphone       -> input id="telephone-client" (type="tel", required)
-      - adresse         -> textarea id="adresse-client" (required)
-      - bouton de type submit
-      - une section id="message-commande" (vide, pour les messages JS)
-      N'oubliez pas les <label for="..."> associés à chaque champ (question 1.9).
-  -->
+    <section class="commande">
+      <h2>Finaliser la commande</h2>
+      <form id="form-commande">
+        <label for="nom-commande">Nom complet</label>
+        <input type="text" id="nom-commande" name="nom" required>
+
+        <label for="courriel-commande">Courriel</label>
+        <input type="email" id="courriel-commande" name="courriel" required>
+
+        <label for="telephone-commande">Téléphone</label>
+        <input type="tel" id="telephone-commande" name="telephone" required placeholder="ex. 613-555-1234">
+
+        <label for="adresse-commande">Adresse de livraison</label>
+        <textarea id="adresse-commande" name="adresse" required></textarea>
+
+        <button type="submit">Confirmer la commande</button>
+      </form>
+      <section id="message-commande"></section>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <p>&copy; 2026 TechNova. Projet réalisé dans le cadre du cours Web client - Évaluation sommative 3.</p>
+  </footer>
 
 </body>
 </html>
