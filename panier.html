@@ -1,20 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechNova - Mon panier</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script type="module" src="js/main.js"></script>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIGY restaurant - Mon panier</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js" defer></script>
 
-  <!--
-    Partie 1 - HTML - Page panier (panier.html)
+    <!-- mettre le logo sur l'onglet du navigateur -->
+    <link rel="icon" type="image/png" href="img/logo.png" />
+  </head>
+  <body>
+    <!-- Entete -->
+    <header class="entete">
+      <!-- Logo et nom de la boutique -->
+      <div class="logo-conteneur">
+        <img src="img/logo.png" alt="Logo FIGY restaurant" class="logo-img" />
+        <span class="nom-boutique">FIGY restaurant</span>
+      </div>
 
-    Reproduisez le même header.entete et le même footer.pied-de-page
-    que sur index.html (question 1.2 et 1.8).
+      <!-- Menu de navigation -->
+      <nav class="navigation">
+        <a href="index.html">Accueil</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
+      <!-- Lien/Bouton vers le panier avec compteur -->
+      <a href="panier.html" class="bouton-panier">
+        Panier <span id="compteur-panier">0</span>
+      </a>
+    </header>
+    <main>
+      <!--
     Question 1.4 - Tableau du panier :
       - un tableau <table class="tableau-panier"> avec un <thead> présentant
         les colonnes : Produit, Prix unitaire, Quantité, Sous-total, Actions
@@ -22,7 +40,54 @@
       - une zone affichant le total, contenant <span id="total-panier">
       - un bouton id="vider-panier"
       - une section id="message-panier" (vide, pour les messages JS)
+      -->
+      <section id="panier-section">
+        <h2>Mon panier</h2>
 
+        <!-- Tableau du panier -->
+        <table class="tableau-panier">
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Prix unitaire</th>
+              <th>Quantité</th>
+              <th>Sous-total</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <!-- Corps de tableau obligatoirement vide selon la consigne -->
+          <tbody id="corps-panier">
+            <!-- Lignes du tableau seront ajoutées dynamiquement par le JavaScript (à supprimer) -->
+            <tr>
+              <td>Montre connectée</td>
+              <td>199.99 $</td>
+              <td>
+                <!-- La fameux bloc généré en JS dont on prépare le CSS -->
+                <div class="controle-quantite">
+                  <button class="bouton-moins">-</button>
+                  <span class="quantite-valeur">1</span>
+                  <button class="bouton-plus">+</button>
+                </div>
+              </td>
+              <td>199.99 $</td>
+              <td><button class="bouton-supprimer">Supprimer</button></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Zone du total -->
+        <div class="total-conteneur">
+          <strong>Total : <span id="total-panier">0.00 $</span></strong>
+        </div>
+
+        <!-- Zone du bouton d'action -->
+        <button id="vider-panier">Vider le panier</button>
+
+        <!-- Zone de message vide pour le JavaScript -->
+        <div id="message-panier"></div>
+      </section>
+
+      <!--
     Question 1.5 - Formulaire de commande (form#form-commande) avec :
       - nom complet     -> input id="nom-client"      (required)
       - courriel        -> input id="courriel-client" (type="email", required)
@@ -32,6 +97,73 @@
       - une section id="message-commande" (vide, pour les messages JS)
       N'oubliez pas les <label for="..."> associés à chaque champ (question 1.9).
   -->
+      <section id="commande-section">
+        <h2>Finaliser la commande</h2>
 
-</body>
+        <!-- Formulaire de commande -->
+        <form id="form-commande">
+          <!-- Champ Nom complet -->
+          <div class="groupe-champ">
+            <label for="nom-client">Nom complet</label>
+            <input
+              type="text"
+              id="nom-client"
+              placeholder="Entrez votre nom complet ici."
+              required
+            />
+          </div>
+
+          <!-- Champ Courriel -->
+          <div class="groupe-champ">
+            <label for="courriel-client">Courriel</label>
+            <input
+              type="email"
+              id="courriel-client"
+              placeholder="Entrez votre e-mail ici"
+              required
+            />
+          </div>
+
+          <!-- Champ Téléphone -->
+          <div class="groupe-champ">
+            <label for="telephone-client">Téléphone (ex. XXX-XXX-XXXX)</label>
+            <input
+              type="tel"
+              id="telephone-client"
+              placeholder="Entrez votre tel ici."
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              required
+            />
+          </div>
+
+          <!-- Champ Adresse de livraison -->
+          <div class="groupe-champ">
+            <label for="adresse-client">Adresse de livraison</label>
+            <textarea
+              id="adresse-client"
+              rows="4"
+              placeholder="Entrez votre adresse de livraison ici."
+              required
+            ></textarea>
+          </div>
+
+          <!-- Bouton de soumission -->
+          <button type="submit" id="bouton-confirmer">
+            Confirmer la commande
+          </button>
+        </form>
+
+        <!-- Zone de message vide pour le JavaScript -->
+        <div id="message-commande"></div>
+      </section>
+    </main>
+    <!--  Question1.8 - Pied de page (footer.pied-de-page), identique sur les 3 pages. -->
+    <footer class="pied-de-page">
+      <p>
+        &copy; 2026 FIGY restaurant. Projet réalisé dans le cadre du cours Web
+        client - Évaluation sommative 3.
+      </p>
+      <p>Proposé par : Par : Yannick - Ibrahima - Graciel -</p>
+    </footer>
+  </body>
 </html>
