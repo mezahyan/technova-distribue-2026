@@ -1,96 +1,152 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechNova - Accueil</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js" ></script>
-</head>
-<body>
 
-  <header class="entete">
-    <div class="logo-boutique">
-      <img src="images/logo.png" alt="Logo TechNova" width="40" height="40">
-      <span>TechNova</span>
-    </div>
-    <nav class="navigation">
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="panier.html">Panier</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <a href="panier.html" class="bouton-panier">Panier <span id="compteur-panier">0</span></a>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIGY restaurant - Catalogue de produits</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js" defer></script>
 
-  <main>
-    <section class="introduction">
-      <h1>TechNova</h1>
-      <p>Votre boutique en ligne d'accessoires technologiques : audio, portables et accessoires informatiques.</p>
-    </section>
+    <!-- mettre le logo sur l'onglet du navigateur -->
+    <link rel="icon" type="image/png" href="img/logo.png" />
+  </head>
+  <body>
+    <!--
+    Partie 1 - HTML - Page d'accueil (index.html)
+    À compléter selon l'énoncé. Ne modifiez pas les fichiers CSS/JS liés ci-dessus,
+    mais respectez les id/class attendus par ces fichiers (voir énoncé, partie 3).
 
-    <section id="statistiques">
-      <h2>Aperçu de l'inventaire</h2>
-      <div class="grille-statistiques">
-        <div class="carte-statistique">
-          <p>Nombre de produits</p>
-          <p class="stat-nombre">0</p>
-        </div>
-        <div class="carte-statistique">
-          <p>Valeur totale de l'inventaire</p>
-          <p class="stat-valeur">0.00 $</p>
-        </div>
-        <div class="carte-statistique">
-          <p>Prix moyen</p>
-          <p class="stat-moyenne">0.00 $</p>
-        </div>
-        <div class="carte-statistique">
-          <p>Produit le plus cher</p>
-          <p class="stat-plus-cher">-</p>
-        </div>
-        <div class="carte-statistique">
-          <p>Produit le moins cher</p>
-          <p class="stat-moins-cher">-</p>
-        </div>
-        <div class="carte-statistique">
-          <p>Produits en rupture de stock</p>
-          <p class="stat-rupture">0</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="message-global"></section>
-
-    <section class="catalogue">
-      <h2>Catalogue</h2>
-      <div class="barre-recherche">
-        <label for="recherche-nom">Rechercher un produit</label>
-        <input type="text" id="recherche-nom" placeholder="Rechercher un produit par nom...">
-
-        <label for="filtre-categorie">Catégorie</label>
-        <select id="filtre-categorie">
-          <option value="toutes">Toutes les catégories</option>
-          <option value="audio">Audio</option>
-          <option value="accessoires">Accessoires</option>
-          <option value="portable">Portable</option>
-        </select>
-
-        <label for="tri-prix">Trier par prix</label>
-        <select id="tri-prix">
-          <option value="">Trier par...</option>
-          <option value="asc">Prix croissant</option>
-          <option value="desc">Prix décroissant</option>
-        </select>
+    Question 1.2 - En-tête (header.entete) :
+      - un logo (img/logo.png) et le nom de la boutique
+      - un menu de navigation (nav.navigation) avec des liens vers
+        index.html, panier.html et contact.html
+      - un lien/bouton vers panier.html contenant un élément
+        <span id="compteur-panier">0</span>
+    -->
+    <header class="entete">
+      <!-- Logo et nom de la boutique -->
+      <div class="logo-conteneur">
+        <img src="img/logo.png" alt="Logo FIGY restaurant" class="logo-img" />
+        <span class="nom-boutique">FIGY restaurant</span>
       </div>
 
+      <!-- Menu de navigation -->
+      <nav class="navigation">
+        <a href="index.html">Accueil</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <!-- Lien/Bouton vers le panier avec compteur -->
+      <a href="panier.html" class="bouton-panier" id="bouton-paniers">
+        Panier <span id="compteur-panier">0</span>
+      </a>
+    </header>
+    <main>
+      <!--
+    Question 1.3 - Contenu de la page d'accueil (dans <main>) :
+      a) une section d'introduction (accroche de la boutique)
+    -->
+
+      <section class="introduction">
+        <h1>Bienvenue chez FIGY restaurant</h1>
+        <p>
+          Découvrez notre sélection de plats rapides et gourmands, préparés pour
+          satisfaire toutes les envies : burgers, tacos, pizza et
+          accompagnements savoureux.
+        </p>
+      </section>
+
+      <!--
+      b) une section id="statistiques" contenant 6 zones avec les id suivants :
+         stat-nombre, stat-valeur, stat-moyenne, stat-plus-cher,
+         stat-moins-cher, stat-rupture
+  -->
+      <section id="statistics">
+        <h2>Aperçu de l'inventaire</h2>
+
+        <div class="grille-statistiques">
+          <!-- 1. Nombre de produits -->
+          <div class="carte-statistique">
+            <span class="texte-descriptif">Nombre de produits</span>
+            <span class="valeur-principal" id="stat-nombre"></span>
+          </div>
+
+          <!-- 2. Valeur totale -->
+          <div class="carte-statistique">
+            <span class="texte-descriptif">Valeur totale de l'inventaire</span>
+            <span class="valeur-principal" id="stat-valeur"></span>
+          </div>
+
+          <!-- 3. Prix moyen -->
+          <div class="carte-statistique">
+            <span class="texte-descriptif">Prix moyen</span>
+            <span class="valeur-principal" id="stat-moyenne"></span>
+          </div>
+
+          <!-- 4. Produit le plus cher -->
+          <div class="carte-statistique">
+            <span class="texte-descriptif">Produit le plus cher</span>
+            <span class="valeur-principal" id="stat-plus-cher"></span>
+          </div>
+
+          <!-- 5. Produit le moins cher -->
+          <div class="carte-statistique">
+            <span class="texte-descriptif">Produit le moins cher</span>
+            <span class="valeur-principal" id="stat-moins-cher"></span>
+          </div>
+
+          <!-- 6. Produits en rupture -->
+          <div class="carte-statistique">
+            <span class="texte-descriptif">Produits en rupture de stock</span>
+            <span class="valeur-principal" id="stat-rupture"></span>
+          </div>
+        </div>
+      </section>
+
+      <!--
+    c) une section id="message-global" (vide, laissée pour les messages JS)
+  -->
+      <div id="message-global"></div>
+
+      <!--
+    d) une barre de recherche contenant : - un champ texte id="recherche-nom" -
+    un menu déroulant id="filtre-categorie" (au moins l'option "Toutes") -
+    (recherche libre 3.6.5-b, optionnel) un menu déroulant id="tri-prix" 
+  -->
+      <section id="catalogue-filtres">
+        <h2>Catalogue</h2>
+
+        <div class="barre-recherche">
+          <!-- Champ de recherche par nom -->
+          <input
+            type="text"
+            id="recherche-nom"
+            placeholder="Rechercher un produit par nom..."
+          />
+
+          <!-- Menu déroulant des catégories -->
+          <select id="filtre-categorie"></select>
+
+          <!-- Menu déroulant de tri -->
+          <select id="tri-prix">
+            <option value="defaut">Trier par...</option>
+            <option value="croissant">Prix croissant</option>
+            <option value="decroissant">Prix décroissant</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- e) un conteneur vide id="liste-produits" (rempli dynamiquement par le JS) -->
       <div id="liste-produits"></div>
-    </section>
-  </main>
-
-  <footer class="pied-de-page">
-    <p>&copy; 2026 TechNova. Projet réalisé dans le cadre du cours Web client - Évaluation sommative 3.</p>
-  </footer>
-
-</body>
+    </main>
+    <!--  Question1.8 - Pied de page (footer.pied-de-page), identique sur les 3 pages. -->
+    <footer class="pied-de-page">
+      <p>
+        &copy; 2026 FIGY restaurant. Projet réalisé dans le cadre du cours Web
+        client - Évaluation sommative 3.
+      </p>
+      <p>Proposé par : Par : Yannick - Ibrahima - Graciel -</p>
+    </footer>
+  </body>
 </html>
+>>>>>>> 24ff71e9c12f110cdcb66a5ee6b593e2b1e6138a

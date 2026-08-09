@@ -8,16 +8,20 @@
    ============================================================ */
 
 :root {
-  --couleur-primaire: #1d4ed8;
-  --couleur-primaire-fonce: #1e3a8a;
-  --couleur-accent: #f97316;
-  --couleur-fond: #f8fafc;
+  --couleur-primaire: #c05621;
+  --couleur-primaire-fonce: #9a3412;
+  --couleur-accent: #d97706;
+  --couleur-accent-hover: #b45309;
+  --couleur-fond: #fff7ed;
   --couleur-carte: #ffffff;
-  --couleur-texte: #1e293b;
-  --couleur-texte-clair: #64748b;
-  --couleur-bordure: #e2e8f0;
-  --couleur-succes: #16a34a;
-  --couleur-erreur: #dc2626;
+  --couleur-texte: #2d1f1b;
+  --couleur-texte-clair: #6b4f38;
+  --couleur-bordure: #fed7aa;
+  --couleur-succes: #15803d;
+  --couleur-succes-clair: #bbf7d0;
+  --couleur-erreur: #b91c1c;
+  --couleur-rouge-clair: #fecaca;
+  --couleur-erreur-hover: #991b1b;
   --rayon: 10px;
   --ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
   --transition-rapide: all 0.2s ease-in-out;
@@ -52,33 +56,194 @@ a {
    - Style du menu de navigation (nav.navigation) et effet au survol
    - Style du bouton panier (.bouton-panier) et du compteur (#compteur-panier)
    ------------------------------------------------------------ */
+/* style de l'en-tête */
+.entete {
+  display: flex;
+  justify-content: space-between; /* Logo à gauche, navigation et panier à droite */
+  align-items: center; /* Alignement vertical au centre */
+  position: sticky; /* Garde l'en-tête visible au défilement */
+  top: 0;
+  z-index: 1000; /* Reste au-dessus du contenu */
+  background-color: var(--couleur-primaire-fonce);
+  color: var(--couleur-carte);
+  padding: 15px 5%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
 
+/* style du menu de navigation */
+nav.navigation {
+  display: flex;
+  gap: 25px; /* Espace horizontal entre les liens */
+}
 
+/* style des liens de navigation */
+nav.navigation a {
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--couleur-carte);
+  padding: 5px 0;
+  transition: color 0.2s ease-in-out;
+}
 
-/* ------------------------------------------------------------
-   Question 2.9 - Sections générales, titres, pied de page
-   - Style de <main>, largeur maximale centrée
-   - Style de la section d'accroche (.section-hero)
-   - Style des titres <h2>
-   - Style du footer.pied-de-page
-   ------------------------------------------------------------ */
+/*effet au survol des liens de navigation */
+nav.navigation a:hover {
+  color: var(--couleur-accent); /* Le lien change de couleur au survol */
+  font-weight: 900; /* Le lien devient plus gras au survol */
+  border-bottom: 2px solid var(--couleur-accent);
+}
 
+/* Style du bouton panier (.bouton-panier) */
+.bouton-panier {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--couleur-accent);
+  color: var(--couleur-carte);
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
 
+/* Style du compteur (#compteur-panier) */
+#compteur-panier {
+  background-color: var(--couleur-carte);
+  color: var(--couleur-accent);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* Effet au survol du bouton */
+.bouton-panier:hover {
+  background-color: var(--couleur-accent-hover); /* Effet au survol du bouton */
+}
+
+/*LOGO ET NOM DU SITE*/
+/* Zone du logo */
+.logo-conteneur {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 100px; /* Ajuste la taille du logo */
+  width: auto;
+}
+
+.nom-boutique {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
 
 /* ------------------------------------------------------------
    Question 2.3 - Statistiques (#statistiques)
    - Affichage des cartes de statistiques en ligne (flex ou grid)
    - Style de chaque carte (.carte-statistique)
    ------------------------------------------------------------ */
+/* Conteneur de la grille (alignement en ligne) */
+/* Conteneur principal (alignement en ligne avec Flexbox) */
+.grille-statistiques {
+  display: flex;
+  flex-wrap: wrap; /* Permet de passer à la ligne sur petit écran */
+  gap: 20px; /* Espace horizontal et vertical entre les cartes */
+  margin: 20px 0;
+  width: 100%;
+}
 
+/* Style de chaque carte (.carte-statistique) */
+.carte-statistique {
+  flex: 1 1 calc(16.66% - 20px); /* Répartition égale pour 6 cartes sur une ligne */
+  min-width: 140px; /* Taille minimale pour éviter l'écrasement */
 
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 10px; /* Coins arrondis */
+  padding: 20px 15px; /* Espacement interne */
+  text-align: center; /* Centre le texte et les chiffres */
+
+  /* Flexbox interne pour structurer le contenu de haut en bas */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  /* Effets visuels */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Effet interactif au survol des cartes */
+.carte-statistique:hover {
+  transform: translateY(-3px); /* Soulève légèrement la carte */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.texte-descriptif {
+  font-size: 1rem;
+  color: var(--couleur-texte-clair);
+  margin-top: 5px;
+}
+
+.valeur-principal {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--couleur-primaire);
+}
 
 /* ------------------------------------------------------------
    Question 2.3 - Barre de recherche (.barre-recherche)
    - Alignement du champ texte et des menus déroulants
    ------------------------------------------------------------ */
 
+/* Alignement du champ texte et des menus déroulants */
+.barre-recherche {
+  display: flex;
+  flex-wrap: wrap; /* Permet l'adaptation sur les petits écrans */
+  gap: 25px; /* Espace uniforme entre chaque élément */
+  align-items: center; /* Centre verticalement les éléments */
+  margin-bottom: 25px;
+  width: 100%;
+}
+/* Style commun pour les inputs et selects pour garantir le même alignement */
+.barre-recherche input,
+.barre-recherche select {
+  padding: 10px 15px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 18px;
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-carte);
+  height: 42px; /* Force une hauteur identique pour tous les éléments */
+  width: 100%; /* Permet aux éléments de s'étendre sur toute la largeur disponible */
+  outline: none;
+  transition: border-color 0.2s ease;
+}
 
+/* Style spécifique au champ texte pour qu'il s'étire */
+.barre-recherche input[type="text"] {
+  flex: 2; /* Donne plus d'importance et d'espace au champ de recherche */
+  min-width: 250px; /* Évite que le champ ne devienne trop petit sur les petits écrans */
+}
+
+/* Style spécifique aux menus déroulants (select) */
+.barre-recherche select {
+  flex: 1; /* Partage équitablement l'espace restant */
+  min-width: 180px;
+  cursor: pointer;
+}
+
+/* Effet visuel lors de la sélection d'un champ */
+.barre-recherche input:focus,
+.barre-recherche select:focus {
+  border-color: var(--couleur-primaire);
+}
 
 /* ------------------------------------------------------------
    Question 2.3 et 2.4 - Catalogue de produits (#liste-produits)
@@ -90,7 +255,109 @@ a {
    - .bouton-ajouter et .bouton-ajouter:disabled
    ------------------------------------------------------------ */
 
+/* #liste-produits : mise en page en grille responsive automatique */
+#liste-produits {
+  display: grid;
+  /* RECHERCHE REQUISE : Calcule automatiquement le nombre de colonnes (min 240px) 
+       et répartit l'espace restant équitablement (1fr) */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px; /* Écart uniforme entre toutes les cartes */
+  margin-top: 20px;
+  width: 100%;
+}
 
+/* .carte-produit : apparence de carte (fond, ombre, coins arrondis) */
+.carte-produit {
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 12px; /* Coins arrondis */
+  padding: 20px;
+  position: relative; /* Base de positionnement pour la pastille de stock */
+
+  /* Structure interne pour aligner les éléments du produit du haut vers le bas */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+
+  /* Préparation de l'effet d'ombre et de la transition (Question 2.4) */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* .carte-produit:hover : effet de transition au survol (Question 2.4) */
+.carte-produit:hover {
+  transform: translateY(-5px); /* Soulève délicatement la carte */
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.15); /* Accentue l'ombre de la carte */
+}
+
+/* Taille fixe des images dans le catalogue pour une présentation uniforme */
+.carte-produit img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+/* .badge-stock et .badge-stock.rupture : pastille de disponibilité */
+.badge-stock {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: var(
+    --couleur-succes-clair
+  ); /* Fond vert clair pour le stock disponible */
+  color: var(--couleur-succes); /* Texte vert foncé */
+}
+
+.badge-stock.rupture {
+  background-color: var(
+    --couleur-rouge-clair
+  ); /* Fond rouge clair pour la rupture */
+  color: var(--couleur-erreur-hover); /* Texte rouge foncé */
+}
+
+/* .bouton-ajouter : bouton d'action par défaut */
+.bouton-ajouter {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 15px;
+  /* Transition d'interaction (Question 2.4) */
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.bouton-ajouter:hover {
+  background-color: var(--couleur-accent); /* Change de couleur au survol */
+}
+
+.bouton-ajouter:active {
+  transform: scale(0.98); /* Effet d'enfoncement discret au clic */
+}
+
+/* .bouton-ajouter:disabled : état de rupture de stock */
+.bouton-ajouter:disabled {
+  background-color: #e2e8f0; /* Fond gris neutre */
+  color: #94a3b8; /* Texte grisé */
+  cursor: not-allowed; /* Curseur d'interdiction */
+  transform: none; /* Annule les animations de clic */
+}
 
 /* ------------------------------------------------------------
    Question 2.5 - Tableau du panier (table.tableau-panier)
@@ -100,7 +367,135 @@ a {
    - .total-panier et #vider-panier
    ------------------------------------------------------------ */
 
+/* Structure générale du tableau et bordures extérieures */
+table.tableau-panier {
+  width: 100%;
+  border-collapse: collapse; /* Fusionne les bordures pour un effet propre */
+  margin: 20px 0;
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  overflow: hidden; /* Conserve les coins arrondis du tableau */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
 
+/* Style de l'en-tête (thead th) */
+table.tableau-panier thead th {
+  background-color: var(--couleur-primaire-fonce);
+  color: var(--couleur-carte);
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+/* Alignement et espacement des cellules du corps (tbody td) */
+table.tableau-panier tbody td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--couleur-bordure);
+  color: var(--couleur-texte);
+  vertical-align: middle; /* Centre verticalement le texte et les boutons */
+}
+
+/* Alternance ou séparation visuelle des lignes */
+table.tableau-panier tbody tr:nth-child(even) {
+  background-color: var(--couleur-fond);
+}
+
+/* .controle-quantite (boutons + / -) */
+.controle-quantite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px; /* Espace entre le bouton moins, le chiffre et le bouton plus */
+  min-width: 160px;
+  white-space: nowrap;
+}
+
+table.tableau-panier thead th:nth-child(3),
+table.tableau-panier tbody td:nth-child(3) {
+  text-align: center;
+  width: 180px;
+}
+
+.controle-quantite button {
+  background-color: var(--couleur-fond);
+  border: 1px solid var(--couleur-bordure);
+  color: var(--couleur-texte);
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+  min-width: 32px;
+  min-height: 32px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.controle-quantite .quantite,
+.controle-quantite .quantite-valeur {
+  min-width: 24px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.controle-quantite button:hover {
+  background-color: var(--couleur-accent-hover);
+  color: var(--couleur-carte);
+}
+
+/* .bouton-supprimer */
+.bouton-supprimer {
+  color: var(--couleur-erreur); /* Bouton rouge destructif */
+  background-color: var(--couleur-fond);
+  border: 2px solid var(--couleur-erreur);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.bouton-supprimer:hover {
+  background-color: var(
+    --couleur-erreur-hover
+  ); /* Rouge plus foncé au survol */
+  color: var(--couleur-carte); /* Texte blanc au survol */
+}
+
+/* Style de la zone de texte du total */
+.total-conteneur {
+  text-align: right; /* Aligne le texte à droite à l'intérieur de son bloc */
+}
+
+.total-panier {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--couleur-accent-hover);
+}
+
+/* #vider-panier */
+#vider-panier {
+  background-color: var(--couleur-erreur); /* Bouton rouge destructif */
+  color: var(--couleur-carte);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#vider-panier:hover {
+  background-color: var(--couleur-erreur-hover);
+}
 
 /* ------------------------------------------------------------
    Question 2.6 - Formulaires (form.formulaire)
@@ -110,7 +505,187 @@ a {
    - Style du bouton de soumission
    ------------------------------------------------------------ */
 
+/* FORMULAIRE DE CONTACT */
 
+/* Structure du conteneur du formulaire basé sur votre ID */
+#form-contact {
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 500px; /* Taille idéale pour une lecture confortable */
+  margin: 20px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* Espacement de vos blocs enveloppes (.groupe-champ) */
+.groupe-champ {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column; /* Aligne le label au-dessus du champ */
+}
+
+/* Style des labels */
+.groupe-champ label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--couleur-texte);
+  margin-bottom: 8px; /* Espace entre le texte et le champ de saisie */
+}
+
+/* Style des champs de saisie */
+#nom-contact,
+#courriel-contact,
+#message-contact,
+#sujet-contact {
+  width: 100%; /* Force les champs à occuper toute la largeur */
+  padding: 10px 14px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-carte);
+  outline: none; /* Supprime la bordure par défaut des navigateurs */
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* État :focus appliqué sur les identifiants de champs */
+#nom-contact:focus,
+#courriel-contact:focus,
+#telephone-contact:focus,
+#adresse-contact:focus,
+#sujet-contact:focus,
+#message-contact:focus {
+  border-color: var(--couleur-primaire);
+  box-shadow: 0 0 0 3px rgba(30, 82, 214, 0.15); /* Halo bleu discret */
+}
+
+/* .champ-invalide : style visuel d'erreur utilisé par la validation JS */
+.champ-invalide {
+  border-color: var(--couleur-erreur); /* Force la bordure rouge vive */
+  background-color: var(--couleur-fond);
+}
+
+.champ-invalide:focus {
+  box-shadow: 0 0 0 3px var(--couleur-erreur); /* Halo rouge en focus */
+}
+
+/* Style du bouton de soumission (#bouton-envoyer) */
+#bouton-envoyer {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-carte);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  width: 100%; /* Bouton pleine largeur */
+  cursor: pointer;
+  margin-top: 10px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+#bouton-envoyer:hover {
+  background-color: var(--couleur-accent-hover);
+}
+
+#bouton-envoyer:active {
+  transform: scale(0.99); /* Effet d'enfoncement au clic */
+}
+
+/* FORMULAIRE DE LA COMMANDE */
+
+/* Structure du conteneur du formulaire basé sur votre ID */
+#form-commande {
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 500px; /* Taille idéale pour une lecture confortable */
+  margin: 20px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* Espacement de vos blocs enveloppes (.groupe-champ) */
+.groupe-champ {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column; /* Aligne le label au-dessus du champ */
+}
+
+/* Style des labels */
+.groupe-champ label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--couleur-texte);
+  margin-bottom: 8px; /* Espace entre le texte et le champ de saisie */
+}
+
+/* Style des champs de saisie */
+#nom-client,
+#courriel-client,
+#telephone-client,
+#adresse-client {
+  width: 100%; /* Force les champs à occuper toute la largeur */
+  padding: 10px 14px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-carte);
+  outline: none; /* Supprime la bordure par défaut des navigateurs */
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* État :focus appliqué sur les identifiants de champs */
+#nom-client:focus,
+#courriel-client:focus,
+#telephone-client:focus,
+#adresse-client:focus {
+  border-color: var(--couleur-primaire);
+  box-shadow: 0 0 0 3px rgba(30, 82, 214, 0.15); /* Halo bleu discret */
+}
+
+/* .champ-invalide : style visuel d'erreur utilisé par la validation JS */
+.champ-invalide {
+  border-color: var(--couleur-erreur); /* Force la bordure rouge vive */
+  background-color: var(--couleur-fond);
+}
+
+.champ-invalide:focus {
+  box-shadow: 0 0 0 3px var(--couleur-erreur); /* Halo rouge en focus */
+}
+
+/* Style du bouton de soumission (#bouton-confirmer) */
+#bouton-confirmer {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-carte);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  width: 100%; /* Bouton pleine largeur */
+  cursor: pointer;
+  margin-top: 10px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+#bouton-confirmer:hover {
+  background-color: var(--couleur-accent-hover);
+}
+
+#bouton-confirmer:active {
+  transform: scale(0.99); /* Effet d'enfoncement au clic */
+}
 
 /* ------------------------------------------------------------
    Question 2.7 - Messages de confirmation/erreur (.message)
@@ -119,16 +694,288 @@ a {
      (🔍 non vu dans les modules - recherche requise, voir énoncé 2.7)
    ------------------------------------------------------------ */
 
+/* Définition de l'animation d'apparition */
+@keyframes apparitionMessage {
+  from {
+    opacity: 0;
+    transform: translateY(-10px); /* Part d'un peu plus haut */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* Reprend sa position normale */
+  }
+}
 
+/* Style de base partagé pour tous les messages */
+.message-global,
+.message-panier,
+.message-commande,
+.confirmation-contact {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 15px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+  /* Déclenchement automatique de l'animation à l'apparition */
+  animation: apparitionMessage 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* .message-succes : Style pour les confirmations positives */
+.message-succes {
+  background-color: var(--couleur-succes-clair); /* Vert très clair */
+  color: var(--couleur-succes); /* Texte vert foncé */
+  border: 1px solid var(--couleur-succes-bordure);
+}
+
+/* .message-erreur : Style pour les alertes de validation */
+.message-erreur {
+  background-color: var(--couleur-rouge-clair); /* Rouge très clair */
+  color: var(--couleur-erreur); /* Texte rouge foncé */
+  border: 1px solid var(--couleur-erreur-bordure);
+}
 
 /* ------------------------------------------------------------
    Question 1.6 - Coordonnées (page contact) (.liste-coordonnees)
    ------------------------------------------------------------ */
 
+/* Style du conteneur de la liste */
+ul.liste-coordonnees {
+  list-style: none; /* Supprime les puces standard par défaut */
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 12px; /* Coins arrondis de la fiche */
+  padding: 25px; /* Espace intérieur confortable */
+  max-width: 450px; /* Limite la largeur comme sur la maquette */
+  margin: 20px 0 35px 0; /* Marges externes (bas accentué pour séparer du formulaire) */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
 
+/* Style de chaque ligne d'information */
+ul.liste-coordonnees li {
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+  padding: 10px 0; /* Crée un espacement aéré entre les lignes */
+  border-bottom: 1px dashed var(--couleur-bordure); /* Ligne de séparation discrète */
+  display: flex;
+  justify-content: space-between; /* Aligne l'intitulé à gauche et la valeur à droite */
+  gap: 15px;
+}
+
+/* Supprime la ligne de séparation sous le dernier élément */
+ul.liste-coordonnees li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+ul.liste-coordonnees li:first-child {
+  padding-top: 0;
+}
+
+/* Style des intitulés mis en évidence */
+ul.liste-coordonnees strong {
+  color: var(--couleur-texte);
+  font-weight: 600;
+}
 
 /* ------------------------------------------------------------
    Question 2.8 - Design réactif
    - Au moins 2 @media queries (ex: max-width: 768px et 480px)
    - Adapter l'en-tête, la grille de produits et le tableau du panier
    ------------------------------------------------------------ */
+
+/*  POUR SMARTPHONES (max-width: 768px) */
+@media screen and (max-width: 768px) {
+  /* ADAPTATION DE L'EN-TÊTE */
+  header.entete {
+    flex-direction: column; /* Empile le logo, le menu et le panier verticalement */
+    gap: 15px; /* Espace les éléments empilés */
+    padding: 15px;
+    text-align: center;
+  }
+
+  nav.navigation {
+    margin: 0; /* Supprime les marges de décalage globales */
+    gap: 15px; /* Rapproche légèrement les liens */
+  }
+
+  /* ADAPTATION DE LA GRILLE DE PRODUITS (FLEXBOX) */
+  #liste-produits {
+    gap: 15px;
+  }
+
+  .carte-produit {
+    flex: 1 1 calc(50% - 10px); /* Bascule en mode 2 colonnes sur tablette */
+    max-width: 100%;
+  }
+
+  /* ADAPTATION DU TABLEAU DU PANIER (Rendu scrollable horizontalement) */
+  .tableau-panier-wrapper {
+    width: 100%;
+    overflow-x: auto; /* Permet de glisser le tableau avec le doigt s'il déborde */
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/*  POUR SMARTPHONES (max-width: 480px) */
+@media screen and (max-width: 480px) {
+  /* EN-TÊTE : Liens de navigation plus faciles à cliquer avec les doigts */
+  nav.navigation {
+    flex-wrap: wrap; /* Permet aux liens de passer sur 2 lignes si nécessaire */
+    justify-content: center;
+    gap: 10px 20px;
+  }
+
+  /* GRILLE DE PRODUITS : Mode 1 seule colonne */
+  .carte-produit {
+    flex: 1 1 100%; /* Chaque produit prend toute la largeur de l'écran */
+  }
+
+  /* BARRE DE RECHERCHE / FILTRES */
+  .barre-recherche {
+    flex-direction: column; /* Aligne le champ texte et les selects verticalement */
+    align-items: stretch;
+  }
+
+  .barre-recherche input[type="text"],
+  .barre-recherche select {
+    width: 100%; /* Force l'affichage pleine largeur */
+    min-width: 0;
+  }
+
+  /* TABLEAU DU PANIER COMPACT (Méthode Stacked / Empilée pour mobile) */
+  table.tableau-panier,
+  table.tableau-panier thead,
+  table.tableau-panier tbody,
+  table.tableau-panier th,
+  table.tableau-panier td,
+  table.tableau-panier tr {
+    display: block; /* Transforme le tableau rigide en blocs souples */
+  }
+
+  table.tableau-panier thead {
+    display: none; /* Cache l'en-tête de colonnes devenu inutile */
+  }
+
+  table.tableau-panier tr {
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 8px;
+    margin-bottom: 15px; /* Transforme chaque ligne de produit en "carte" distincte */
+    padding: 10px;
+    background-color: var(--couleur-carte);
+  }
+
+  table.tableau-panier td {
+    border: none;
+    display: flex;
+    justify-content: space-between; /* Met l'intitulé à gauche et la valeur à droite */
+    align-items: center;
+    padding: 8px 5px;
+  }
+
+  table.tableau-panier td:last-child {
+    border-bottom: none;
+  }
+
+  /* Génération automatique de libellés pour que l'utilisateur sache ce qu'il lit */
+  table.tableau-panier td::before {
+    content: attr(
+      data-label
+    ); /* Récupère l'attribut HTML (ex: data-label="Prix unitaire") */
+    font-weight: bold;
+    color: var(--couleur-texte-muet);
+    font-size: 0.85rem;
+  }
+
+  /* ZONE DE RÉSUMÉ DU PANIER */
+  .panier-resume {
+    flex-direction: column-reverse; /* Met le total en haut et le bouton vider en bas */
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .total-conteneur {
+    text-align: center;
+  }
+
+  #vider-panier {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   Question 2.9 - Sections générales, titres, pied de page
+   - Style de <main>, largeur maximale centrée
+   - Style de la section d'accroche (.section-hero)
+   - Style des titres <h2>
+   - Style du footer.pied-de-page
+   ------------------------------------------------------------ */
+
+/* Style de <main> : largeur maximale centrée */
+main {
+  max-width: 1200px; /* Largeur optimale pour un grand écran */
+  margin: 0 auto; /* Centre horizontalement le bloc principal */
+  padding: 30px 20px; /* Évite que le contenu touche les bords */
+  min-height: calc(100vh - 160px); /* Force le pied de page à rester en bas */
+}
+
+/* Style de la section d'introduction (.introduction) */
+.introduction {
+  background: var(--couleur-primaire);
+  color: var(--couleur-carte);
+  text-align: center;
+  padding: 45px 20px;
+  border-radius: 12px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 15px rgba(30, 82, 214, 0.15);
+}
+
+.introduction h1 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.introduction p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Style des titres <h2> avec indicateur graphique */
+
+h2 {
+  color: var(--couleur-texte);
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-left: 5px solid var(--couleur-accent); /* Barre verticale orange decorative */
+  padding-left: 12px;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Style du footer.pied-de-page */
+footer.pied-de-page {
+  background-color: var(--couleur-primaire-fonce);
+  color: var(--couleur-carte);
+  text-align: center;
+  padding: 2px 20px;
+  font-size: 0.85rem;
+  margin-top: 60px; /* Sépare proprement le footer du contenu */
+}
+
+/* AUTRES STYLES UTILES POUR L'ENSEMBLE DU SITE */
+.message-produit-vide {
+  font-size: 1rem;
+  color: var(--couleur-erreur);
+  font-weight: 500;
+  font-style: italic;
+}

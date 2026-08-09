@@ -1,69 +1,129 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechNova - Contact</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js" ></script>
-</head>
-<body>
 
-  <header class="entete">
-    <div class="logo-boutique">
-      <img src="images/logo.png" alt="Logo TechNova" width="40" height="40">
-      <span>TechNova</span>
-    </div>
-    <nav class="navigation">
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="panier.html">Panier</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <a href="panier.html" class="bouton-panier">Panier <span id="compteur-panier">0</span></a>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIGY restaurant - Contact</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
 
-  <main>
-    <section class="coordonnees">
-      <h1>Nos coordonnées</h1>
-      <ul>
-        <li><strong>Adresse :</strong> 123 rue des Gadgets, Ottawa, ON</li>
-        <li><strong>Téléphone :</strong> 613-555-1234</li>
-        <li><strong>Courriel :</strong> info@technova.example</li>
-        <li><strong>Heures d'ouverture :</strong> Lundi au vendredi, 9h à 17h</li>
-      </ul>
-    </section>
+    <!-- mettre le logo sur l'onglet du navigateur -->
+    <link rel="icon" type="image/png" href="img/logo.png" />
+  </head>
+  <body>
+    <!-- Entete -->
+    <header class="entete">
+      <!-- Logo et nom de la boutique -->
+      <div class="logo-conteneur">
+        <img src="img/logo.png" alt="Logo FIGY restaurant" class="logo-img" />
+        <span class="nom-boutique">FIGY restaurant</span>
+      </div>
 
-    <section class="formulaire-contact">
-      <h2>Nous écrire</h2>
-      <form id="form-contact">
-        <label for="nom-contact">Nom</label>
-        <input type="text" id="nom-contact" name="nom" required>
+      <!-- Menu de navigation -->
+      <nav class="navigation">
+        <a href="index.html">Accueil</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
-        <label for="courriel-contact">Courriel</label>
-        <input type="email" id="courriel-contact" name="courriel" required>
+      <!-- Lien/Bouton vers le panier avec compteur -->
+      <a href="panier.html" class="bouton-panier">
+        Panier <span id="compteur-panier">0</span>
+      </a>
+    </header>
+    <main>
+      <!--
+    Partie 1 - HTML - Page contact (contact.html)
+    Question 1.6 - Coordonnées :
+      - une liste (ul.liste-coordonnees) présentant : adresse, téléphone,
+        courriel et heures d'ouverture (contenu au choix de l'équipe)
 
-        <label for="sujet-contact">Sujet</label>
-        <select id="sujet-contact" name="sujet">
-          <option value="question-generale">Question générale</option>
-          <option value="suivi-commande">Suivi de commande</option>
-          <option value="plainte">Plainte</option>
-          <option value="autre">Autre</option>
-        </select>
+    Question 1.6 - Formulaire de contact (form#form-contact) avec :
+      - nom       -> input id="nom-contact"      (required)
+      - courriel  -> input id="courriel-contact" (type="email", required)
+      - sujet     -> select id="sujet-contact" (au moins 3 options)
+      - message   -> textarea id="message-contact" (required)
+      - bouton de type submit
+      - une section id="confirmation-contact" (vide, pour les messages JS)
+      N'oubliez pas les <label for="..."> associés à chaque champ (question 1.9).
+  -->
+      <section id="contact-section">
+        <!-- Partie 1 : Liste de coordonnées -->
+        <h2>Nos coordonnées</h2>
+        <ul class="liste-coordonnees">
+          <li><strong>Adresse :</strong> 123 rue des Gadgets, Ottawa, ON</li>
+          <li><strong>Téléphone :</strong> 613-555-1234</li>
+          <li><strong>Courriel :</strong> info@technova.example</li>
+          <li>
+            <strong>Heures d'ouverture :</strong> Lundi au vendredi, 9h à 17h
+          </li>
+        </ul>
 
-        <label for="message-contact">Message</label>
-        <textarea id="message-contact" name="message" required></textarea>
+        <!-- Partie 2 : Formulaire de contact -->
+        <h2>Nous écrire</h2>
+        <form id="form-contact">
+          <!-- Nom avec son label associé-->
+          <div class="groupe-champ">
+            <label for="nom-contact">Nom complet</label>
+            <input
+              type="text"
+              id="nom-contact"
+              placeholder="Entrez votre nom ici"
+              name="nom"
+              required
+            />
+          </div>
 
-        <button type="submit">Envoyer</button>
-      </form>
-      <div id="confirmation-contact"></div>
-    </section>
-  </main>
+          <!-- Courriel avec type="email" et son label associé -->
+          <div class="groupe-champ">
+            <label for="courriel-contact">Courriel</label>
+            <input
+              type="email"
+              id="courriel-contact"
+              placeholder="Entrez votre e-mail ici."
+              name="courriel"
+              required
+            />
+          </div>
 
-  <footer class="pied-de-page">
-    <p>&copy; 2026 TechNova. Projet réalisé dans le cadre du cours Web client - Évaluation sommative 3.</p>
-  </footer>
+          <!-- Sujet (Menu déroulant - 4 options) et son label associé -->
+          <div class="groupe-champ">
+            <label for="sujet-contact">Sujet</label>
+            <select id="sujet-contact" name="sujet" required>
+              <option value="">*** Sélectionnez un sujet ***</option>
+              <option value="generale">Question générale</option>
+              <option value="commande">Suivi de commande</option>
+              <option value="plainte">Plainte</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
 
-</body>
+          <!-- Message (Textarea) et son label associé -->
+          <div class="groupe-champ">
+            <label for="message-contact">Message</label>
+            <textarea
+              id="message-contact"
+              name="message"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Bouton de type submit -->
+          <button type="submit" id="bouton-envoyer">Envoyer</button>
+        </form>
+
+        <!-- Zone de message vide pour le JavaScript -->
+        <div id="confirmation-contact"></div>
+      </section>
+    </main>
+    <!--  Question1.8 - Pied de page (footer.pied-de-page), identique sur les 3 pages. -->
+    <footer class="pied-de-page">
+      <p>
+        &copy; 2026 FIGY restaurant. Projet réalisé dans le cadre du cours Web
+        client - Évaluation sommative 3.
+      </p>
+      <p>Proposé par : Par : Yannick - Ibrahima - Graciel -</p>
+    </footer>
+  </body>
 </html>
+>>>>>>> 24ff71e9c12f110cdcb66a5ee6b593e2b1e6138a

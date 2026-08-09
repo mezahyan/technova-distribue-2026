@@ -16,6 +16,11 @@
  */
 export function calculerValeurInventaire(liste) {
   // TODO Question 3.1.1
+  let valeurTotaleInventaire = 0;
+  for (let i = 0; i < liste.length; i++) {
+    valeurTotaleInventaire += liste[i].prix * liste[i].stock;
+  }
+  return valeurTotaleInventaire;
 }
 
 /**
@@ -26,6 +31,14 @@ export function calculerValeurInventaire(liste) {
  */
 export function calculerPrixMoyen(liste) {
   // TODO Question 3.1.2
+  let sommePrix = 0;
+  for (let i = 0; i < liste.length; i++) {
+    sommePrix += liste[i].prix;
+  }
+  if (liste.length === 0) return 0; // Retourne 0 si la liste est vide
+  let prixMoyen = sommePrix / liste.length;
+
+  return prixMoyen;
 }
 
 /**
@@ -36,6 +49,14 @@ export function calculerPrixMoyen(liste) {
  */
 export function trouverProduitPlusCher(liste) {
   // TODO Question 3.1.3
+  let produitPlusCher = liste[0] || null; // Initialise avec le premier produit ou null si la liste est vide
+  for (let i = 1; i < liste.length; i++) {
+    if (liste[i].prix > produitPlusCher.prix) {
+      produitPlusCher = liste[i];
+    }
+  }
+
+  return produitPlusCher;
 }
 
 /**
@@ -46,6 +67,14 @@ export function trouverProduitPlusCher(liste) {
  */
 export function trouverProduitMoinsCher(liste) {
   // TODO Question 3.1.3
+  let produitMoinsCher = liste[0] || null; // Initialise avec le premier produit ou null si la liste est vide
+  for (let i = 1; i < liste.length; i++) {
+    if (liste[i].prix < produitMoinsCher.prix) {
+      produitMoinsCher = liste[i];
+    }
+  }
+
+  return produitMoinsCher;
 }
 
 /**
@@ -56,4 +85,12 @@ export function trouverProduitMoinsCher(liste) {
  */
 export function compterProduitsEnRupture(liste) {
   // TODO Question 3.1.4
+  let nombreProduitsEnRupture = 0;
+  for (let i = 0; i < liste.length; i++) {
+    if (liste[i].stock === 0) {
+      nombreProduitsEnRupture++;
+    }
+  }
+
+  return nombreProduitsEnRupture;
 }

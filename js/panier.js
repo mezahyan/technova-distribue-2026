@@ -15,10 +15,36 @@ const CLE_STOCKAGE = "technova-panier";
 // de base pour lire/écrire le panier dans le localStorage.
 function chargerPanier() {
   // TODO Question 3.6.1
+
+  //  Cette fonction lit et parse le panier depuis localStorage
+
+  const panierJSON = localStorage.getItem(CLE_STOCKAGE);
+
+  if (!panierJSON) {
+    return [];
+  }
+
+  try {
+    const panier = JSON.parse(panierJSON);
+    if (Array.isArray(panier)) {
+      return panier;
+    }
+  } catch (error) {
+    console.error(
+      "Impossible de charger le panier depuis localStorage :",
+      error,
+    );
+  }
+
+  return [];
 }
 
 function sauvegarderPanier(panier) {
   // TODO Question 3.6.1
+
+  //écrit le panier en JSON
+
+  localStorage.setItem(CLE_STOCKAGE, JSON.stringify(panier));
 }
 
 /**
@@ -26,7 +52,7 @@ function sauvegarderPanier(panier) {
  * @returns {Array<{idProduit: number, quantite: number}>}
  */
 export function getPanier() {
-  // TODO
+  return chargerPanier();
 }
 
 /**
@@ -36,6 +62,20 @@ export function getPanier() {
  */
 export function ajouterAuPanier(idProduit, quantite = 1) {
   // TODO Question 3.4.4
+  const panier = chargerPanier();
+  const article = panier.find((item) => item.idProduit === idProduit);
+
+  if (article) {
+    article.quantite += quantite; //Si le produit existe déjà dans le panier, on augmente sa quantité.
+  } else {
+    panier.push({ idProduit, quantite }); // Si le produit n'est pas dans le panier, on l'ajoute dans le panier
+  }
+
+  //On sauvegarge le produit dans le panier
+  sauvegarderPanier(panier);
+
+  //On retourne le panier
+  return panier;
 }
 
 /**
@@ -46,6 +86,20 @@ export function ajouterAuPanier(idProduit, quantite = 1) {
  */
 export function modifierQuantite(idProduit, quantite) {
   // TODO Question 3.4.5
+  const panier = chargerPanier();
+  const index = panier.findIndex((item) => item.idProduit === idProduit);
+  if (index === -1) {
+    return panier;
+  }
+
+  if (quantite > 0) {
+    panier[index].quantite = quantite;
+  } else {
+    panier.splice(index, 1);
+  }
+
+  sauvegarderPanier(panier);
+  return panier;
 }
 
 /**
@@ -54,13 +108,20 @@ export function modifierQuantite(idProduit, quantite) {
  */
 export function retirerDuPanier(idProduit) {
   // TODO Question 3.4.5
+  const panier = chargerPanier();
+  const nouveauPanier = panier.filter((item) => item.idProduit !== idProduit);
+  sauvegarderPanier(nouveauPanier);
+  return nouveauPanier;
 }
 
 /**
  * Vide complètement le panier.
  */
 export function viderPanier() {
-  // TODO
+  // TODO Question 3.4.5
+  const panierVide = [];
+  sauvegarderPanier(panierVide);
+  return panierVide;
 }
 
 /**
@@ -69,4 +130,8 @@ export function viderPanier() {
  */
 export function getNombreArticles() {
   // TODO Question 3.4.3
+  return chargerPanier().reduce(
+    (total, article) => total + article.quantite,
+    0,
+  );
 }
